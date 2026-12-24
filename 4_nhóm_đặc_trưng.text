@@ -1,0 +1,125 @@
+================================================================================
+HỆ THỐNG 4 NHÓM VÀ 27 YẾU TỐ TRI THỨC MIỀN PHÁT HIỆN SOCIAL ENGINEERING
+================================================================================
+
+NHÓM 1: ĐÒN BẨY TÂM LÝ (16 YẾU TỐ: F1 - F16)
+
+1. Đòn bẩy Sợ hãi và Đe dọa trừng phạt (Fear / Intimidation)
+- Ý nghĩa: Đánh vào tâm lý lo sợ mất tài sản, bị khóa dịch vụ hoặc vướng vào rắc rối pháp lý để làm tê liệt khả năng phán xét.
+- Dấu hiệu / Từ khóa: khóa tài khoản, đình chỉ, phong tỏa, truy tố, khởi kiện, phạt, cảnh sát, công an, tòa án, mất tiền, bị hack, xâm nhập.
+
+2. Đòn bẩy Tham lam và Lợi ích tài chính (Greed / Financial Reward)
+- Ý nghĩa: Kích thích lòng tham bằng phần thưởng, tiền mặt hoặc ưu đãi tài chính bất thường vượt xa giá trị thực.
+- Dấu hiệu / Từ khóa: trúng thưởng, nhận quà, miễn phí, hoàn tiền, lãi suất, lợi nhuận, hoa hồng, tặng, voucher, triệu đồng, usd, $.
+
+3. Đòn bẩy Quyền uy và Thẩm quyền (Authority)
+- Ý nghĩa: Lợi dụng danh nghĩa cơ quan nhà nước, tổ chức tài chính hoặc cấp lãnh đạo để buộc nạn nhân phục tùng vô điều kiện.
+- Dấu hiệu / Từ khóa: ngân hàng, vietcombank, bidv, techcombank, mb, agribank, cục thuế, bộ công an, chính phủ, giám đốc, admin, cskh.
+
+4. Đòn bẩy Khan hiếm (Scarcity)
+- Ý nghĩa: Tạo cảm giác cơ hội hoặc số lượng ưu đãi sắp cạn kiệt khiến nạn nhân vội vàng hành động vì sợ bỏ lỡ.
+- Dấu hiệu / Từ khóa: số lượng có hạn, chỉ còn, duy nhất, suất cuối, hết hạn, cuối cùng.
+
+5. Đòn bẩy Bằng chứng xã hội và Hiệu ứng đám đông (Social Proof)
+- Ý nghĩa: Viện dẫn số đông người đã tham gia hoặc hưởng lợi để tạo niềm tin giả tạo rằng hành động đó là an toàn và phổ biến.
+- Dấu hiệu / Từ khóa: hàng nghìn người, nhiều khách hàng, đã nhận, cộng đồng, ai cũng.
+
+6. Đòn bẩy Khẩn cấp và Áp lực thời gian (Urgency)
+- Ý nghĩa: Giới hạn thời gian xử lý cực ngắn nhằm ngăn cản nạn nhân kiểm chứng thông tin hoặc hỏi ý kiến người xung quanh.
+- Dấu hiệu / Từ khóa: khẩn cấp, ngay lập tức, trong vòng 24h, trong 2 giờ, gấp, ngay bây giờ, hôm nay, sắp hết hạn.
+
+7. Đòn bẩy Tò mò (Curiosity)
+- Ý nghĩa: Khơi gợi sự hiếu kỳ về thông tin cá nhân, bí mật hoặc người khác đang nhắc đến mình để dụ nạn nhân nhấp vào liên kết.
+- Dấu hiệu / Từ khóa: bật mí, bí mật, xem ngay ai, bạn có biết, kiểm tra ngay ai.
+
+8. Đòn bẩy Lòng trắc ẩn và Đồng cảm (Sympathy / Empathy)
+- Ý nghĩa: Khai thác lòng nhân ái và sự thương cảm đối với các hoàn cảnh khó khăn, bệnh tật để trục lợi tài chính.
+- Dấu hiệu / Từ khóa: cứu giúp, hoàn cảnh, khó khăn, bệnh hiểm nghèo, quyên góp, ủng hộ, từ thiện.
+
+9. Đòn bẩy Có đi có lại / Đáp trả (Reciprocity)
+- Ý nghĩa: Tạo cảm giác nạn nhân đang được tri ân hoặc nhận đặc quyền riêng, từ đó nảy sinh tâm lý muốn đáp lại yêu cầu của kẻ tấn công.
+- Dấu hiệu / Từ khóa: tri ân, đền đáp, cảm ơn quý khách, quà tri ân, ưu đãi dành riêng.
+
+10. Đòn bẩy Cam kết và Nhất quán (Commitment & Consistency)
+- Ý nghĩa: Dựa trên một thỏa thuận hoặc đăng ký giả định trước đó để ép nạn nhân phải tiếp tục hoàn tất thủ tục theo yêu cầu.
+- Dấu hiệu / Từ khóa: đã đăng ký, theo thỏa thuận, cam kết, nghĩa vụ, bắt buộc xác nhận.
+
+11. Đòn bẩy Niềm tin và Uy tín giả tạo (Trust / Credibility)
+- Ý nghĩa: Khẳng định tính hợp pháp, an toàn tuyệt đối hoặc có chứng nhận đối tác nhằm xóa bỏ sự nghi ngờ ban đầu của nạn nhân.
+- Dấu hiệu / Từ khóa: đối tác, bảo mật tuyệt đối, uy tín, đảm bảo 100%, chứng nhận.
+
+12. Đòn bẩy Cô lập và Giữ bí mật (Isolation / Secrecy)
+- Ý nghĩa: Yêu cầu nạn nhân giữ kín thông tin, tách rời nạn nhân khỏi sự tư vấn của gia đình, ngân hàng hoặc cơ quan chức năng.
+- Dấu hiệu / Từ khóa: giữ bí mật, không chia sẻ, tuyệt mật, chỉ mình bạn, đừng nói với ai.
+
+13. Đòn bẩy Cá nhân hóa và Thiện cảm (Liking / Personalization)
+- Ý nghĩa: Sử dụng cách xưng hô trang trọng hoặc nhắc trực tiếp đến tài khoản, số điện thoại của nạn nhân để tạo cảm giác tin cậy, gần gũi.
+- Dấu hiệu / Từ khóa: kính gửi quý khách, chào bạn, tài khoản của bạn, số điện thoại của bạn, mã khách hàng.
+
+14. Đòn bẩy Ác cảm mất mát (Loss Aversion)
+- Ý nghĩa: Đánh vào nỗi sợ bị thu hồi hoặc xóa bỏ quyền lợi đang sở hữu (thường mạnh hơn động lực nhận lợi ích mới).
+- Dấu hiệu / Từ khóa: mất quyền lợi, hủy gói, thu hồi, bị xóa, mất vĩnh viễn, ngừng cung cấp.
+
+15. Đòn bẩy Thủ tục hành chính và Pháp lý giả (Bureaucratic Legitimacy)
+- Ý nghĩa: Sử dụng thuật ngữ văn bản hành chính, số hiệu hồ sơ hoặc mã giao dịch để ngụy trang thông báo lừa đảo như một quy trình chính thống.
+- Dấu hiệu / Từ khóa: mã hồ sơ, số quyết định, thông báo số, công văn, biên lai, mã giao dịch.
+
+16. Đòn bẩy Tình cảm và Lãng mạn (Romance / Emotional Bonding)
+- Ý nghĩa: Xây dựng mối quan hệ tình cảm, thân mật qua tin nhắn để thao túng cảm xúc và lừa đảo tài chính dài hạn.
+- Dấu hiệu / Từ khóa: anh yêu, em yêu, tình cảm, kết bạn, làm quen, nhớ em, nhớ anh, tri kỷ.
+
+--------------------------------------------------------------------------------
+
+NHÓM 2: NGÔN NGỮ THÚC ÉP VÀ HÀNH VI YÊU CẦU (5 YẾU TỐ: F17 - F21)
+
+17. Mật độ động từ kêu gọi hành động thúc ép (Call-to-Action Verbs)
+- Ý nghĩa: Đo tần suất các mệnh lệnh trực tiếp thúc giục nạn nhân thực hiện thao tác kỹ thuật ngay lập tức.
+- Dấu hiệu / Từ khóa: nhấp vào, truy cập, bấm vào, click, xác minh, đăng nhập, cập nhật, tải về, gửi lại.
+
+18. Tỷ lệ dấu câu cảm thán và nghi vấn (Punctuation Intensity)
+- Ý nghĩa: Phản ánh mức độ kích động cảm xúc, hối thúc hoặc gây hoang mang trong cấu trúc câu.
+- Công thức trích xuất: Tổng số dấu chấm than (!) và dấu chấm hỏi (?) chia cho tổng số từ trong câu.
+
+19. Mức độ yêu cầu thông tin định danh và bảo mật nhạy cảm (Sensitive Data Solicitation)
+- Ý nghĩa: Phát hiện hành vi trực tiếp đòi hỏi các dữ liệu xác thực tài chính hoặc thông tin cá nhân tối mật.
+- Dấu hiệu / Từ khóa: otp, mật khẩu, password, pin, cccd, cmnd, số thẻ, cvv, số tài khoản, chuyển khoản.
+
+20. Dấu hiệu điều hướng sang kênh liên lạc ngoài luồng (Out-of-Band Redirection)
+- Ý nghĩa: Phát hiện nỗ lực kéo nạn nhân rời khỏi nền tảng chính thống sang các ứng dụng nhắn tin cá nhân khó kiểm soát.
+- Dấu hiệu / Từ khóa: zalo, telegram, whatsapp, viber, messenger, liên hệ qua số.
+
+21. Tỷ lệ ký tự viết hoa (Uppercase Ratio)
+- Ý nghĩa: Đo mức độ nhấn mạnh thị giác bất thường (viết hoa toàn bộ từ/câu) nhằm gây chú ý và tạo áp lực tâm lý.
+- Công thức trích xuất: Tổng số ký tự chữ cái viết hoa chia cho tổng độ dài ký tự của văn bản.
+
+--------------------------------------------------------------------------------
+
+NHÓM 3: DẤU HIỆU KỸ THUẬT VÀ NÉ TRÁNH BỘ LỌC (4 YẾU TỐ: F22 - F25)
+
+22. Mật độ chữ số trong văn bản (Digit Density)
+- Ý nghĩa: Phản ánh tần suất xuất hiện của mã số, số tiền, mốc thời gian hoặc dãy số định danh giả mạo trong thông điệp.
+- Công thức trích xuất: Số lượng cụm chữ số xuất hiện chia cho tổng số từ của văn bản.
+
+23. Dấu hiệu chèn ký tự phân tách làm nhiễu từ khóa (Text Obfuscation)
+- Ý nghĩa: Phát hiện kỹ thuật cố tình chèn dấu chấm, gạch ngang, gạch dưới hoặc dấu sao vào giữa các ký tự (ví dụ: o.t.p, v-a-y) để qua mặt bộ lọc từ khóa.
+- Dấu hiệu / Công thức: Đếm các mẫu ký tự chữ/số bị ngăn cách bởi dấu (.), (-), (_), (*).
+
+24. Sự xuất hiện của liên kết (URL), số điện thoại hoặc số tài khoản (Technical Artifacts)
+- Ý nghĩa: Xác định các điểm đích kỹ thuật (đường dẫn độc hại, đầu số liên hệ, tài khoản nhận tiền) mà kẻ tấn công dùng để khai thác nạn nhân.
+- Dấu hiệu / Công thức: Đếm các chuỗi bắt đầu bằng http://, https://, www., số điện thoại 10-11 số hoặc dãy số tài khoản 9-16 chữ số.
+
+25. Độ dài văn bản chuẩn hóa (Normalized Text Length)
+- Ý nghĩa: Phân biệt cấu trúc đặc trưng giữa tin nhắn SMS ngắn gọn, thông báo giả mạo và email kịch bản dài.
+- Công thức trích xuất: Tổng số ký tự của văn bản chia chuẩn hóa cho 500.
+
+--------------------------------------------------------------------------------
+
+NHÓM 4: NGỮ CẢNH VÀ MẠO DANH TỔ CHỨC (2 YẾU TỐ: F26 - F27)
+
+26. Tương tác đồng thời giữa đòn bẩy tâm lý và liên kết/liên hệ (Psychological + Technical Interaction)
+- Ý nghĩa: Bắt giữ tổ hợp tấn công hoàn chỉnh khi văn bản vừa kích hoạt thủ thuật thao túng tâm lý vừa đính kèm công cụ khai thác (link/SĐT/STK).
+- Công thức trích xuất: Giá trị nhị phân bằng 1.0 nếu tổng điểm 16 đòn bẩy tâm lý > 0 đồng thời có xuất hiện URL/SĐT/STK > 0; ngược lại bằng 0.0.
+
+27. Mật độ thực thể mạo danh tổ chức và dịch vụ (Entity Impersonation Density)
+- Ý nghĩa: Đo mức độ nhắc tên các thương hiệu ngân hàng, ví điện tử, đơn vị vận chuyển hoặc cơ quan công quyền phổ biến tại Việt Nam để giả mạo danh tính.
+- Dấu hiệu / Từ khóa: vietcombank, bidv, techcombank, mb, acb, tpbank, momo, zalopay, vnpost, giao hàng, công an, thuế, evn.
