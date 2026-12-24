@@ -1,0 +1,13 @@
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+pydantic>=2.8.0
+pyodbc>=5.1.0
+torch>=2.2.0
+transformers>=4.41.0
+sentence-transformers>=3.0.0
+underthesea>=6.8.0
+scikit-learn>=1.4.0
+joblib>=1.4.0
+numpy>=1.26.0
+# Tùy chọn: chỉ cần cài dòng dưới nếu dùng file cc.vi.300.bin thay vì bản rút gọn ft_vocab_300d.pkl
+# fasttext-wheel>=0.9.2
