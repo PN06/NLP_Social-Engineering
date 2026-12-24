@@ -1,0 +1,85 @@
+{
+  "project_title": "Ứng dụng NLP phát hiện tấn công Social Engineering qua văn bản dựa trên phân tích đòn bẩy tâm lý",
+  "author": "Phạm Nguyễn Ngọc Nhu - 66132585",
+  "classifier_algorithm": "MLP (Multilayer Perceptron)",
+  "sbert_model": "keepitreal/vietnamese-sbert",
+  "models": {
+    "main_5class": {
+      "file": "best_mlp_se_5class.pt",
+      "input_dim": 1095,
+      "num_classes": 5
+    },
+    "multilabel_4groups": {
+      "file": "multilabel_4groups_mlp.pt",
+      "input_dim": 1068,
+      "num_classes": 4
+    },
+    "multilabel_16levers": {
+      "file": "multilabel_16_levers_mlp.pt",
+      "input_dim": 1068,
+      "num_classes": 16
+    }
+  },
+  "normal_class_index": 4,
+  "class_names": [
+    "G1_TamLy",
+    "G2_NgonNgu",
+    "G3_KyThuat",
+    "G4_NguCanh",
+    "Normal"
+  ],
+  "group_labels_4": [
+    "Nhóm 1: Đòn bẩy tâm lý (16 yếu tố)",
+    "Nhóm 2: Đặc trưng ngôn ngữ (5 yếu tố)",
+    "Nhóm 3: Đặc trưng kỹ thuật (4 yếu tố)",
+    "Nhóm 4: Đặc trưng ngữ cảnh (2 yếu tố)"
+  ],
+  "optimal_risk_threshold": 0.55,
+  "feature_names_27": [
+    "G1_01_Fear_Threat",
+    "G1_02_Greed_Incentive",
+    "G1_03_Authority_Impersonation",
+    "G1_04_Scarcity",
+    "G1_05_Social_Proof",
+    "G1_06_Urgency",
+    "G1_07_Curiosity",
+    "G1_08_Sympathy_Empathy",
+    "G1_09_Reciprocity",
+    "G1_10_Obligation_Commitment",
+    "G1_11_Trust_Rapport",
+    "G1_12_Secrecy_Isolation",
+    "G1_13_Personalization_Targeting",
+    "G1_14_Loss_Aversion",
+    "G1_15_Legitimacy_Cues",
+    "G1_16_Affection_Romance",
+    "G2_17_Call_To_Action",
+    "G2_18_Structural_Syntactic",
+    "G2_19_Sensitive_Financial_Req",
+    "G2_20_Channel_Redirection",
+    "G2_21_Sentiment_Tone_Formality",
+    "G3_22_Text_Norm_Representation",
+    "G3_23_Linguistic_Noise_Evasion",
+    "G3_24_URL_Contact_Attachment",
+    "G3_25_Surface_Statistical",
+    "G4_26_Attack_Scenario",
+    "G4_27_Impersonated_Entity_Channel"
+  ],
+  "psychological_levers_16": [
+    "G1_01_Fear_Threat",
+    "G1_02_Greed_Incentive",
+    "G1_03_Authority_Impersonation",
+    "G1_04_Scarcity",
+    "G1_05_Social_Proof",
+    "G1_06_Urgency",
+    "G1_07_Curiosity",
+    "G1_08_Sympathy_Empathy",
+    "G1_09_Reciprocity",
+    "G1_10_Obligation_Commitment",
+    "G1_11_Trust_Rapport",
+    "G1_12_Secrecy_Isolation",
+    "G1_13_Personalization_Targeting",
+    "G1_14_Loss_Aversion",
+    "G1_15_Legitimacy_Cues",
+    "G1_16_Affection_Romance"
+  ]
+}
