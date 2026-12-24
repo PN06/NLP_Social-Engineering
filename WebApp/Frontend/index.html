@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Social Engineering NLP Detector — Hybrid MLP</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css?v=5">
+</head>
+<body>
+<nav class="soc-navbar mb-3 mb-md-4">
+    <div class="container d-flex justify-content-between align-items-center flex-wrap gap-3">
+        <!-- Cột trái: Logo gọn gàng -->
+        <div class="d-flex align-items-center gap-2 gap-sm-3">
+        <div class="brand-mark">
+            <img src="/logo.png" alt="Logo" class="brand-logo-img">
+        </div>
+
+            <div>
+                <div class="brand-title">Social Engineering NLP Detector</div>
+                <div class="brand-sub">Hybrid MLP &bull; Phân tích XAI &amp; Đòn bẩy tâm lý</div>
+            </div>
+        </div>
+
+        <!-- Cột phải: Hàng nút trên + Dropdown Chế độ hiển thị ngay bên dưới -->
+        <div class="d-flex flex-column align-items-end gap-2">
+            <div class="d-flex align-items-center flex-wrap gap-2 justify-content-end">
+                <span class="status-pill"><span class="status-dot"></span>Hệ thống sẵn sàng</span>
+                <button type="button" class="btn btn-outline-warning btn-sm" onclick="openAuditModal()">
+                    Dấu vết lưu trữ (<span id="navAuditCount">0</span>)
+                </button>
+                <a href="/docs" target="_blank" rel="noopener" class="btn btn-outline-secondary btn-sm">API Docs</a>
+            </div>
+
+            <!-- Dropdown Chế độ hiển thị -->
+            <div class="dropdown">
+                <button type="button"
+                        id="themeDropdownBtn"
+                        class="btn btn-sm theme-dropdown-btn dropdown-toggle d-inline-flex align-items-center gap-2"
+                        data-bs-toggle="dropdown"
+                        aria-expanded="false">
+                    <span>Chế độ hiển thị: <strong id="currentThemeLabel">Hệ thống</strong></span>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end theme-dropdown-menu shadow">
+                    <li>
+                        <button type="button" class="dropdown-item d-flex align-items-center justify-content-between" data-theme-pref="light" onclick="setThemePreference('light')">
+                            <span>☀️ Mặc định Sáng</span>
+                            <span class="theme-check d-none">✓</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button type="button" class="dropdown-item d-flex align-items-center justify-content-between" data-theme-pref="dark" onclick="setThemePreference('dark')">
+                            <span>🌙 Mặc định Tối</span>
+                            <span class="theme-check d-none">✓</span>
+                        </button>
+                    </li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li>
+                        <button type="button" class="dropdown-item d-flex align-items-center justify-content-between" data-theme-pref="auto" onclick="setThemePreference('auto')">
+                            <span>🕒 Hệ thống (05:00–17:30 Sáng)</span>
+                            <span class="theme-check d-none">✓</span>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<main class="container pb-5">
+    <!-- Hàng thống kê -->
+    <section class="row g-2 g-md-3 mb-3 mb-md-4" id="statsRow" aria-label="Thống kê hệ thống">
+        <div class="col-6 col-md-3">
+            <div class="card stat-card accent-blue h-100">
+                <div class="stat-label">Đang hiển thị</div>
+                <div class="stat-value text-primary" id="statTotal">0</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card stat-card accent-rose h-100">
+                <div class="stat-label">Lừa đảo</div>
+                <div class="stat-value text-danger" id="statSE">0</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card stat-card accent-emerald h-100">
+                <div class="stat-label">An toàn</div>
+                <div class="stat-value text-success" id="statNormal">0</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card stat-card accent-amber h-100"
+                 role="button" tabindex="0"
+                 title="Nhấn để quản lý / xóa dấu vết lưu trữ (Quyền Admin)"
+                 onclick="openAuditModal()"
+                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openAuditModal();}">
+                <div class="stat-label">Dấu vết DB</div>
+                <div class="stat-value text-warning" id="statAuditTotal">0</div>
+                <div class="text-warning-emphasis mt-1" style="font-size: 0.7rem;">Nhấn để quản lý / xóa &rarr;</div>
+            </div>
+        </div>
+    </section>
+
+    <div class="row g-3 g-lg-4">
+        <!-- Cột trái: Kiểm tra, Kết quả XAI & So sánh mô hình -->
+        <div class="col-lg-7">
+            <section class="card p-3 p-md-4 mb-3 mb-md-4">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                    <h5 class="section-title mb-0">Kiểm tra văn bản nghi ngờ</h5>
+                    <span class="small text-muted" id="sampleBadge"></span>
+                </div>
+
+                <div class="row g-2 mb-3">
+                    <div class="col-12 col-sm-8">
+                        <label class="form-label mb-1" for="scanMode">Chế độ phân tích</label>
+                        <select class="form-select" id="scanMode">
+                            <option value="single">1. Quét một câu / tin nhắn đơn lẻ (Single)</option>
+                            <option value="document">2. Quét cả đoạn văn / Email dài (Document - XAI từng câu)</option>
+                            <option value="batch_list">3. Quét danh sách nhiều tin nhắn (Mỗi dòng 1 câu)</option>
+                        </select>
+                    </div>
+                    <div class="col-12 col-sm-4">
+                        <label class="form-label mb-1" for="fixedIpInput">IP cố định gán câu</label>
+                        <input type="text" class="form-control mono" id="fixedIpInput" value="127.0.0.1">
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="inputText" class="visually-hidden">Nội dung văn bản cần kiểm tra</label>
+                    <textarea class="form-control" id="inputText" rows="5"
+                        placeholder="Dán nội dung tin nhắn, email hoặc thông báo cần kiểm tra tại đây..."></textarea>
+                </div>
+
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                    <button type="button" class="btn btn-primary px-4" id="btnScan" onclick="runScan()">Phân tích ngay</button>
+                    <button type="button" class="btn btn-outline-primary" id="btnCompare" onclick="runCompare()">So sánh phương pháp</button>
+                    <button type="button" class="btn btn-outline-secondary" onclick="fillSample()">Mẫu lừa đảo</button>
+                    <button type="button" class="btn btn-outline-success" onclick="fillNormalSample()">Mẫu an toàn</button>
+                    <button type="button" class="btn btn-outline-dark" onclick="clearInput()">Xóa</button>
+                </div>
+            </section>
+
+            <!-- Kết quả XAI -->
+            <section class="card p-3 p-md-4 d-none mb-3 mb-md-4" id="resultCard">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+                    <h5 class="section-title mb-0">Kết quả phân tích &amp; Giải thích (XAI)</h5>
+                    <span class="badge bg-secondary" id="inferTime">0 ms</span>
+                </div>
+                <div id="evidenceLegend" class="small text-muted mb-2 d-flex align-items-center flex-wrap gap-2">
+                    <span>Chú thích: <em>Đang chờ phân tích văn bản...</em></span>
+                </div>
+                <div id="resultContent"></div>
+            </section>
+
+            <!-- Đối chiếu đa phương pháp -->
+            <section class="card p-3 p-md-4 d-none" id="compareCard">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+                    <h5 class="section-title mb-0">Đối chiếu đa phương pháp</h5>
+                    <span class="badge bg-secondary-subtle text-body border" id="compareMeta">0 ms</span>
+                </div>
+                <div class="small text-muted mb-2">
+                    Bỏ chọn bên dưới để lọc phương pháp hiển thị; bảng tự tính lại tỷ lệ đồng thuận.
+                </div>
+                <div class="d-flex flex-wrap gap-2 gap-md-3 mb-3 p-2 bg-light rounded border small" id="compareFilters"></div>
+                <div id="compareSummary" class="mb-3"></div>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle small mb-0">
+                        <thead>
+                            <tr>
+                                <th>Mô hình</th>
+                                <th>Cách đánh giá</th>
+                                <th>Kết luận</th>
+                                <th>Điểm rủi ro</th>
+                                <th>So với chính</th>
+                                <th>Thời gian</th>
+                            </tr>
+                        </thead>
+                        <tbody id="compareBody"></tbody>
+                    </table>
+                </div>
+
+                <!-- Nút bấm mở / ẩn biểu đồ trực quan ngay dưới bảng so sánh -->
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-3 pt-2 border-top" style="border-color: var(--border-hairline) !important;">
+                    <span class="small text-muted">Quan sát trực quan điểm rủi ro &amp; tốc độ giữa các mô hình</span>
+                    <button type="button" class="btn btn-sm btn-outline-primary" id="btnToggleCharts" onclick="toggleCompareCharts()">
+                        📊 Xem biểu đồ so sánh
+                    </button>
+                </div>
+
+                <!-- Khung biểu đồ trực quan (mặc định ẩn, bấm nút để mở ngay) -->
+                <div class="row g-3 mt-1 d-none" id="compareChartsRow">
+                    <div class="col-12 col-md-7">
+                        <div class="p-3 rounded-3 border bg-light h-100">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="small fw-semibold">Điểm rủi ro theo mô hình (0–100)</span>
+                                <span class="text-muted" style="font-size: 0.7rem;">Đỏ: Lừa đảo &bull; Xanh: An toàn</span>
+                            </div>
+                            <div style="position: relative; height: 240px;">
+                                <canvas id="compareRiskChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-5">
+                        <div class="p-3 rounded-3 border bg-light h-100">
+                            <div class="small fw-semibold mb-2">Thời gian dự đoán (ms)</div>
+                            <div style="position: relative; height: 240px;">
+                                <canvas id="compareTimeChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Cột phải: Lịch sử quét -->
+        <div class="col-lg-5">
+            <section class="card p-3 p-md-4 h-100">
+                <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+                    <h5 class="section-title mb-0">Danh sách văn bản (STT 1, 2, 3...)</h5>
+                    <button type="button" class="btn btn-sm btn-outline-primary" onclick="loadHistory(false)">Làm mới</button>
+                </div>
+                <div class="text-muted small mb-3">
+                    STT ngoài luôn liên tục 1, 2, 3...; xóa mục ở ngoài vẫn giữ dấu vết gốc (+1) trong SQL Server.
+                </div>
+                <div class="table-responsive history-scroll">
+                    <table class="table table-hover align-middle small mb-0">
+                        <thead>
+                            <tr>
+                                <th>STT</th>
+                                <th>Nội dung</th>
+                                <th>Kết luận</th>
+                                <th>Rủi ro</th>
+                                <th class="text-center">Xóa</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyBody"></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </div>
+</main>
+
+<!-- Modal Dấu vết lưu trữ (Admin) -->
+<div class="modal fade" id="auditModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title fs-6 fw-semibold">Dấu vết toàn bộ văn bản đã từng dùng (Lưu trữ cố định +1 trong SQL Server)</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+            </div>
+            <div class="modal-body">
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover align-middle small mb-0">
+                        <thead>
+                            <tr>
+                                <th class="text-nowrap">ID (+1)</th>
+                                <th class="text-nowrap">IP Cố định</th>
+                                <th>Nội dung văn bản</th>
+                                <th class="text-nowrap">Kết luận</th>
+                                <th class="text-nowrap">Rủi ro</th>
+                                <th class="text-nowrap">Thời gian gửi</th>
+                                <th class="text-nowrap">Trạng thái &amp; Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody id="auditBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="/script.js?v=9"></script>
+</body>
+</html>
